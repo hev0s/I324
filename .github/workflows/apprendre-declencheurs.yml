@@ -1,0 +1,21 @@
+name: Apprendre les declencheurs
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  afficher-evenement:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher le declencheur
+        run: |
+          echo "Déclenché par : ${{ github.event_name }}"
